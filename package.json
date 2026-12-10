@@ -1,0 +1,53 @@
+{
+  "name": "@restorehub/mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol server for the Restore Hub API. 180+ Discord verification, member, backup, widget and billing tools for Claude, Cursor and other MCP clients. stdio and streamable HTTP.",
+  "license": "MIT",
+  "author": "Restore Hub <support@restorehub.net>",
+  "type": "module",
+  "bin": {
+    "restorehub-mcp": "./dist/cli.js",
+    "restorehub-mcp-http": "./dist/serve.js"
+  },
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "exports": {
+    ".": { "types": "./dist/server.d.ts", "default": "./dist/server.js" },
+    "./http": { "types": "./dist/http.d.ts", "default": "./dist/http.js" }
+  },
+  "files": ["dist", "openapi.json", "README.md", "LICENSE", "CHANGELOG.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts",
+    "dev:http": "tsx src/serve.ts",
+    "start": "node dist/serve.js",
+    "start:stdio": "node dist/cli.js",
+    "sync-spec": "curl -fsSL https://raw.githubusercontent.com/restorehub-dev/restorehub-openapi/main/openapi.json -o openapi.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": { "node": ">=20" },
+  "repository": { "type": "git", "url": "git+https://github.com/restorehub-dev/restorehub-mcp.git" },
+  "homepage": "https://github.com/restorehub-dev/restorehub-mcp#readme",
+  "bugs": "https://github.com/restorehub-dev/restorehub-mcp/issues",
+  "keywords": ["mcp", "model-context-protocol", "restorehub", "discord", "claude", "cursor", "ai-agent"],
+  "publishConfig": { "access": "public" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.17.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}
